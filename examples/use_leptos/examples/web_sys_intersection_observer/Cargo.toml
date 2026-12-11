@@ -1,0 +1,81 @@
+[workspace]
+resolver = "2"
+members = ["app", "frontend", "server"]
+
+[profile.dev]
+opt-level = 0
+debug = 1
+incremental = true
+codegen-units = 32
+
+[profile.release]
+lto = true
+opt-level = 3
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.wasm-release]
+inherits = "release"
+codegen-units = 1
+lto = true
+opt-level = 'z'
+panic = "abort"
+strip = true
+
+[workspace.dependencies]
+leptos = { version = "0.8.23" }
+leptos_meta = { version = "0.8.7" }
+leptos_router = { version = "0.8.17" }
+leptos_axum = { version = "0.8.10" }
+
+# WebAssembly
+wasm-bindgen = "0.2.130"
+
+# HTTP server
+axum = "0.8.9"
+
+# Async runtime
+tokio = { version = "1.54.1" }
+tokio-util = "0.7.20"
+
+# Error handling
+anyhow = "1.0.104"
+color-eyre = "0.6.5"
+thiserror = "2.0.21"
+
+# Logging
+console_error_panic_hook = "0.1.7"
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.22", features = ["env-filter"] }
+
+# Rust bindings for Web APIs and browser functionality
+web-sys = "0.3.107"
+
+# Allows using non-Send types in contexts that require Send
+send_wrapper = "0.6.0"
+
+[[workspace.metadata.leptos]]
+name = "web_sys_intersection_observer"
+output-name = "web_sys_intersection_observer"
+
+bin-package = "server"
+lib-package = "frontend"
+
+# style-file = "style/main.scss"
+# tailwind-input-file = "style/tailwind.css"
+
+site-root = "target/site"
+site-pkg-dir = "pkg"
+assets-dir = "public"
+
+site-addr = "127.0.0.1:3000"
+reload-port = 3001
+
+browserquery = "defaults"
+
+bin-features = ["ssr"]
+bin-default-features = false
+lib-features = ["hydrate"]
+lib-default-features = false
+lib-profile-release = "wasm-release"
