@@ -69,10 +69,9 @@ pub fn use_raf_fn(
                 let wrapped = SendWrapper::new(move || {
                     set_active.set(false);
 
-                    if let Some(handle) = raf_handle.get() {
+                    if let Some(handle) = raf_handle.take() {
                         let _ = window().cancel_animation_frame(handle);
                     }
-                    raf_handle.set(None);
                 });
                 move || wrapped()
             };
